@@ -1,0 +1,9 @@
+ID_Uji,Skenario_Pengujian,Data_Uji_Masukan,Hasil_Diharapkan,Hasil_Aktual,Status
+TC-01,Pemuatan artefak model.joblib dan kelengkapan metadata,File model.joblib,Seluruh kunci metadata tersedia & jumlah data bersih = 514 kab/kota,"Kunci lengkap=True, jumlah baris=514, model terbaik=Model 1",LULUS
+TC-02,Inisialisasi antarmuka Streamlit dan pemuatan 4 tab utama,Akses halaman utama app.py,4 tab berhasil dirender tanpa exception,"Jumlah tab=4, exception=0",LULUS
+TC-03,Prediksi mode manual menggunakan nilai median nasional,"RLS=8.30, UHH=69.97, TPT=4.56, TPAK=68.95",Menampilkan persentase prediksi P0 valid (0%-100%) dan rata-rata nasional,"Prediksi=9.63%, Rata-rata=12.27%",LULUS
+TC-04,Prediksi fitur isi otomatis daerah kemiskinan rendah,ACEH - Kota Banda Aceh,"Menampilkan prediksi, rata-rata nasional, nilai aktual daerah, dan kategori di bawah rata-rata","Prediksi=5.84%, Aktual=7.61%, Kategori sesuai=True",LULUS
+TC-05,Prediksi fitur isi otomatis daerah kemiskinan tinggi,PAPUA - Intan Jaya,Menampilkan prediksi > rata-rata nasional serta kategori prioritas intervensi,"Prediksi=43.96%, Aktual=41.66%, Kategori sesuai=True",LULUS
+TC-06,Simulasi nilai input di luar rentang historis BPS (uji batas & ekstrapolasi),"Manual: RLS=15.0 tahun, UHH=82.0 tahun","Muncul catatan ekstrapolasi dan output tetap terjaga dalam rentang [0%, 100%]","Catatan muncul=True, Prediksi=0.16%",LULUS
+TC-07,Filter tabel data berdasarkan Provinsi pada Tab Data & Preprocessing,Provinsi = ACEH,Menampilkan tepat 23 kabupaten/kota di Provinsi Aceh tanpa error,Jumlah baris terfilter=23,LULUS
+TC-08,Verifikasi tabel 3 eksperimen BPNN dan 5 metrik testing pada Tab Evaluasi,Buka Tab Evaluasi & Eksperimen,"Menampilkan 3 baris eksperimen dan 5 kartu metrik testing (MAE, MSE, RMSE, MAPE, R²)","Baris eksperimen=3, Kartu metrik testing=5",LULUS
