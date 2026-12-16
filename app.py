@@ -340,7 +340,7 @@ with t3:
         "dan <b>R² validasi tertinggi (0.469)</b>, serta konsisten unggul pada <b>data testing (RMSE = 5.155%, MAE = 4.034%, R² = 0.577)</b>.<br>"
         "2. <b>Model 2 (4-16-8-1, 2 hidden layer, 225 parameter)</b> menekan <i>training loss</i> lebih rendah (8.55 vs 11.45 pada Model 1), "
         "tetapi galat pada data validasi (RMSE = 5.203%) dan data testing (RMSE = 5.991%, R² = 0.429) justru meningkat.<br>"
-        "3. <b>Model 3 (4-32-16-8-1, 3 hidden layer, 961 parameter, lr=0.001, epoch=500)</b> mencapai <i>training loss</i> paling kecil (6.57), "
+        "3. <b>Model 3 (4-32-16-8-1, 3 hidden layer, 833 parameter, lr=0.001, epoch=500)</b> mencapai <i>training loss</i> paling kecil (6.57), "
         "namun menghasilkan performa generalisasi terburuk (RMSE validasi = 5.995%, R² validasi = 0.277, RMSE testing = 6.002%). "
         "Fenomena turunnya <i>training loss</i> yang diikuti naiknya <i>validation/testing error</i> membuktikan terjadinya <b>overfitting</b> "
         "pada jaringan yang terlalu dalam untuk ukuran data latih 359 kabupaten/kota.<br>"
