@@ -37,8 +37,8 @@ Sesuai ketentuan minimal 3 eksperimen konfigurasi arsitektur dan parameter jarin
 | Eksperimen | Arsitektur | MAE Testing (%) | MSE Testing | RMSE Testing (%) | MAPE Testing (%) | R² Testing | Status Pemilihan |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Model 1** | `4-8-1` | **4.0336** | **26.5750** | **5.1551** | **51.7740** | **0.5775** | **Model Terpilih (Deploy ke Aplikasi)** |
-| **Model 2** | `4-16-8-1` | `4.6411` | `35.8930` | `5.9911` | `60.2329` | `0.4293` | Pembanding (*Overfitting* ringan) |
-| **Model 3** | `4-32-16-8-1` | `4.5781` | `36.0214` | `6.0018` | `59.3365` | `0.4273` | Pembanding (*Overfitting* pada 3 hidden layer) |
+| **Model 2** | `4-16-8-1` | `4.6411` | `35.8930` | `5.9911` | `60.2329` | `0.4293` | Pembanding (indikasi penurunan kemampuan generalisasi) |
+| **Model 3** | `4-32-16-8-1` | `4.5781` | `36.0214` | `6.0018` | `59.3365` | `0.4273` | Pembanding (indikasi penurunan kemampuan generalisasi) |
 
 ### 2.3 Temuan Pengujian Model
 * **Konsistensi Generalisasi:** `Model 1` (`4-8-1`) menunjukkan konsistensi tinggi antara data validasi (`RMSE = 5.1363%`, `R² = 0.4694`) dan data testing (`RMSE = 5.1551%`, `R² = 0.5775` atau `0.577` pada pembulatan 3 desimal).
