@@ -129,7 +129,7 @@ Jaringan dirancang menggunakan arsitektur *feed-forward Multi-Layer Perceptron* 
 * Tiga variasi kedalaman jaringan diuji:
   * **Arsitektur 1 (`4-8-1`):** `4` fitur → `8` neuron → `1` output (`49` parameter bobot & bias).
   * **Arsitektur 2 (`4-16-8-1`):** `4` fitur → `16` neuron → `8` neuron → `1` output (`225` parameter bobot & bias).
-  * **Arsitektur 3 (`4-32-16-8-1`):** `4` fitur → `32` neuron → `16` neuron → `8` neuron → `1` output (`961` parameter bobot & bias).
+  * **Arsitektur 3 (`4-32-16-8-1`):** `4` fitur → `32` neuron → `16` neuron → `8` neuron → `1` output (`833` parameter bobot & bias).
 
 ![Diagram Arsitektur BPNN Terbaik Model 1](arsitektur_bpnn.png)
 
@@ -263,11 +263,11 @@ Grafik `perbandingan_model.png` memperlihatkan perbandingan langsung `RMSE` dan 
 
 1. **Model 1 (`4-8-1`, `49` parameter):** Unggul konsisten di seluruh metrik baik pada data validasi (`RMSE = 5.136%`, `R² = 0.469`) maupun data testing (`RMSE = 5.155%`, `R² = 0.577`).
 2. **Model 2 (`4-16-8-1`, `225` parameter):** Menurunkan *training loss* dari `11.45` ke `8.55`, tetapi `RMSE` validasi naik menjadi `5.203%` dan `RMSE` testing memburuk ke `5.991%` (`R² = 0.429`).
-3. **Model 3 (`4-32-16-8-1`, `961` parameter):** Memiliki kapasitas jaringan terbesar dan mencapai *training loss* terendah (`6.57`), namun justru menghasilkan generalisasi paling buruk (`RMSE` validasi `5.995%`, `R²` validasi `0.277`, `RMSE` testing `6.002%`).
+3. **Model 3 (`4-32-16-8-1`, `833` parameter):** Memiliki kapasitas jaringan terbesar dan mencapai *training loss* terendah (`6.57`), namun justru menghasilkan generalisasi paling buruk (`RMSE` validasi `5.995%`, `R²` validasi `0.277`, `RMSE` testing `6.002%`).
 
 ### 4.7 Analisis Hasil
 Perbandingan ketiga eksperimen di atas memberikan bukti empiris prinsip ***bias-variance tradeoff*** pada jaringan saraf tiruan:
-* Dengan ukuran sampel pelatihan `359` kabupaten/kota dan `4` fitur numerik, jaringan `Model 3` yang memiliki `961` parameter bobot (rasio hampir `2,7` parameter per sampel latih) terlalu kompleks sehingga menghafal *noise* spesifik pada data latih (**overfitting**). Hal ini tampak jelas dari kontradiksi antara turunnya *training loss* (`11.45` → `8.55` → `6.57`) dan melonjaknya galat validasi/testing (`RMSE` validasi `5.136%` → `5.203%` → `5.995%`).
+* Dengan ukuran sampel pelatihan `359` kabupaten/kota dan `4` fitur numerik, jaringan `Model 3` yang memiliki `833` parameter bobot dan bias (rasio sekitar `2,3` parameter per sampel latih) terlalu kompleks sehingga menghafal *noise* spesifik pada data latih (**overfitting**). Hal ini tampak jelas dari kontradiksi antara turunnya *training loss* (`11.45` → `8.55` → `6.57`) dan melonjaknya galat validasi/testing (`RMSE` validasi `5.136%` → `5.203%` → `5.995%`).
 * Arsitektur `Model 1` (`4-8-1` dengan `49` parameter, rasio ~`7,3` sampel latih per parameter) memiliki kapasitas non-linear yang cukup untuk menangkap interaksi `RLS`, `UHH`, `TPT`, dan fenomena *working poor* pada `TPAK`, sekaligus cukup ringkas untuk menjaga kemampuan generalisasi pada daerah baru.
 
 ### 4.8 Implementasi Aplikasi
