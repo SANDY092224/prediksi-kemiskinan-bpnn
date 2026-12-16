@@ -267,7 +267,7 @@ Grafik `perbandingan_model.png` memperlihatkan perbandingan langsung `RMSE` dan 
 
 ### 4.7 Analisis Hasil
 Perbandingan ketiga eksperimen di atas memberikan bukti empiris prinsip ***bias-variance tradeoff*** pada jaringan saraf tiruan:
-* Dengan ukuran sampel pelatihan `359` kabupaten/kota dan `4` fitur numerik, jaringan `Model 3` yang memiliki `833` parameter bobot (rasio hampir `2,7` parameter per sampel latih) terlalu kompleks sehingga menghafal *noise* spesifik pada data latih (**overfitting**). Hal ini tampak jelas dari kontradiksi antara turunnya *training loss* (`11.45` → `8.55` → `6.57`) dan melonjaknya galat validasi/testing (`RMSE` validasi `5.136%` → `5.203%` → `5.995%`).
+* Dengan ukuran sampel pelatihan `359` kabupaten/kota dan `4` fitur numerik, jaringan `Model 3` yang memiliki `833` parameter bobot (rasio hampir `2,32` parameter per sampel latih) terlalu kompleks sehingga menghafal *noise* spesifik pada data latih (**overfitting**). Hal ini tampak jelas dari kontradiksi antara turunnya *training loss* (`11.45` → `8.55` → `6.57`) dan melonjaknya galat validasi/testing (`RMSE` validasi `5.136%` → `5.203%` → `5.995%`).
 * Arsitektur `Model 1` (`4-8-1` dengan `49` parameter, rasio ~`7,3` sampel latih per parameter) memiliki kapasitas non-linear yang cukup untuk menangkap interaksi `RLS`, `UHH`, `TPT`, dan fenomena *working poor* pada `TPAK`, sekaligus cukup ringkas untuk menjaga kemampuan generalisasi pada daerah baru.
 
 ### 4.8 Implementasi Aplikasi
