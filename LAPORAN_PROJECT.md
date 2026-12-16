@@ -246,7 +246,7 @@ Hasil pengujian ke-3 skenario eksperimen pada **data validasi (`n = 77`)** dan *
 ### 4.5 Evaluasi Model
 **Model 1 (`4-8-1`)** terpilih sebagai model terbaik dan diuji pada `78` kabupaten/kota data *testing* yang belum pernah dilihat selama pelatihan maupun seleksi model, menghasilkan:
 * **`MAE` = `4.034%` (`4.0336%`):** Rata-rata prediksi model hanya menyimpang sekitar `4,03` poin persentase dari angka kemiskinan aktual BPS pada rentang target `2,38%–41,66%`.
-* **`MSE` = `26.575` (`26.5750`)** dan **`RMSE` = `5.155%` (`5.1551%`):** Nilai `RMSE` testing (`5.155%`) sangat konsisten dengan `RMSE` validasi (`5.136%`), menandakan model stabil dan tidak mengalami *overfitting*.
+* **`MSE` = `26.575` (`26.5750`)** dan **`RMSE` = `5.155%` (`5.1551%`):** Nilai `RMSE` testing (`5.155%`) relatif konsisten dengan `RMSE` validasi (`5.136%`). Hal ini menunjukkan bahwa performa `Model 1` pada kedua kelompok data tersebut relatif stabil dan tidak menunjukkan indikasi penurunan kemampuan generalisasi yang berarti.
 * **`R²` = `0.577` (`0.5775`):** Sebesar **57,75%** variasi tingkat kemiskinan kabupaten/kota pada data testing mampu dijelaskan hanya oleh 4 indikator modal manusia dan ketenagakerjaan (`RLS`, `UHH`, `TPT`, `TPAK`). Sebaran titik pada grafik `aktual_vs_prediksi.png` mengikuti garis diagonal ideal $y = x$ dengan baik dari wilayah berkemiskinan rendah hingga tinggi.
 
 ![Aktual vs Prediksi Data Testing Model 1](aktual_vs_prediksi.png)
