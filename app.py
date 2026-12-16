@@ -310,9 +310,12 @@ with t3:
             st.dataframe(d["tabel_lengkap"].round(4), width="stretch", hide_index=True)
 
     st.subheader(f"Evaluasi Model Terbaik ({d['nama']} · Arsitektur {arsitektur_aktif}) pada Data Testing")
-    kol_skor = st.columns(len(d["skor"]))
+    skor_utama = {k: v for k, v in d["skor"].items() if k != "MdAPE"}
+    mdape = d["skor"].get("MdAPE")
+    teks_mdape = f"MdAPE = {mdape:.2f}%" if pd.notna(mdape) else "MdAPE tidak tersedia"
+    kol_skor = st.columns(len(skor_utama))
     satuan = {"MAE": "%", "MSE": "", "RMSE": "%", "MAPE": "%", "R2": ""}
-    for kol, (k, v) in zip(kol_skor, d["skor"].items()):
+    for kol, (k, v) in zip(kol_skor, skor_utama.items()):
         lbl = "R²" if k == "R2" else k
         kol.metric(lbl, f"{v:.3f}{satuan.get(k, '')}")
 
@@ -345,7 +348,7 @@ with t3:
         "Fenomena turunnya <i>training loss</i> yang diikuti naiknya <i>validation/testing error</i> membuktikan terjadinya <b>overfitting</b> "
         "pada jaringan yang terlalu dalam untuk ukuran data latih 359 kabupaten/kota.<br>"
         "4. <b>Karakteristik Metrik MAPE pada Data Kemiskinan Daerah:</b> Nilai <b>MAPE testing (51.774%)</b> tampak tinggi meskipun "
-        "galat absolutnya rendah (<b>MAE = 4.034%</b>; <b>Median APE = 30.19%</b>). Secara matematis, rumus MAPE membagi selisih absolut "
+        f"galat absolutnya rendah (<b>MAE = 4.034%</b>; <b>{teks_mdape}</b>). Secara matematis, rumus MAPE membagi selisih absolut "
         "dengan nilai aktual (<i>|y − ŷ| / y</i>), sehingga sangat sensitif terhadap pembagi bernilai kecil pada daerah makmur dengan "
         "kemiskinan mendekati nol (misalnya <i>Kota Sawahlunto</i> dengan P0 aktual <b>2.38%</b> atau <i>Kab. Lamandau</i> dengan P0 <b>3.56%</b>, "
         "di mana selisih beberapa poin persentase menghasilkan galat relatif >260%). Pada kelompok daerah dengan P0 &lt; 6%, rata-rata MAPE "

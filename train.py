@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 import joblib
+import numpy as np
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
@@ -117,11 +118,17 @@ print(f"\nPembagian Data -> Train: {len(X_tr)} | Val: {len(X_val)} | Test: {len(
 def evaluasi(mdl, X_eval, y_eval):
     p = mdl.predict(X_eval)
     mse = mean_squared_error(y_eval, p)
+    # Galat persentase hanya terdefinisi untuk nilai aktual selain nol.
+    aktual = np.asarray(y_eval)
+    valid = aktual != 0
+    mdape = (np.median(np.abs((aktual[valid] - p[valid]) / aktual[valid])) * 100
+             if valid.any() else np.nan)
     return {
         "MAE": float(mean_absolute_error(y_eval, p)),
         "MSE": float(mse),
         "RMSE": float(mse ** 0.5),
         "MAPE": float(mean_absolute_percentage_error(y_eval, p) * 100),
+        "MdAPE": float(mdape),
         "R2": float(r2_score(y_eval, p)),
     }
 
